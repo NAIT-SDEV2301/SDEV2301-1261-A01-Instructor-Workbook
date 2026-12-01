@@ -13,12 +13,14 @@ namespace MauiBlazorIntro
         {
             bool answer = await DisplayAlertAsync(
                 "Native Confirmation",
-                "This dialog is coming from the MAUI layer.",
+                //"This dialog is coming from the MAUI layer.",
+                "Send this result to the Blazor UI?",
                 "Yes",
                 "No");
 
-            System.Diagnostics.Debug.WriteLine(
-                $"Native result: {answer}");
+            //System.Diagnostics.Debug.WriteLine(
+            //    $"Native result: {answer}");
+            ConfirmationBridge.Publish(answer);
         }
 
     }
