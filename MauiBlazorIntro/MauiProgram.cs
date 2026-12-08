@@ -25,6 +25,9 @@ namespace MauiBlazorIntro
             builder.Services.AddSingleton<IProductService, MockProductService>();
             builder.Services.AddSingleton<IDiscountService, SimpleDiscountService>();
 
+            // Register the DeviceService for DI
+            builder.Services.AddSingleton<DeviceService>();
+
             return builder.Build();
         }
     }
