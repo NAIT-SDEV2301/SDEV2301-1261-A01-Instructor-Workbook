@@ -106,8 +106,7 @@ body.dark-theme {
 }
 
 body.dark-theme .card,
-body.dark-them .dashboard-card
-{
+body.dark-theme .dashboard-card {
     background-color: #1f2937;
     color: #f9fafb;
 }
