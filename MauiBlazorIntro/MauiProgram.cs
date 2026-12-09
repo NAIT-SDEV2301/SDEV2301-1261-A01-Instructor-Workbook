@@ -29,7 +29,7 @@ namespace MauiBlazorIntro
             builder.Services.AddSingleton<DeviceService>();
             // Lesson 40 services for DI
             builder.Services.AddSingleton<AuthSessionService>();
-
+            builder.Services.AddSingleton<AppSettingsService>();
             return builder.Build();
         }
     }

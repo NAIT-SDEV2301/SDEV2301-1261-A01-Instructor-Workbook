@@ -1,6 +1,8 @@
 @page "/"
+@implements IDisposable
 @using MauiBlazorIntro.Services
 @inject AuthSessionService Session
+@inject NavigationManager Navigation
 
 <PageTitle>Home</PageTitle>
 
@@ -26,3 +28,23 @@ else
 
 
 <NativeConfirmationStatus />
+
+
+@code {
+    protected override void OnInitialized()
+    {
+        Session.Changed +=
+            HandleSessionChanged;
+    }
+
+    private void HandleSessionChanged()
+    {
+        InvokeAsync(StateHasChanged);
+    }
+
+    public void Dispose()
+    {
+        Session.Changed -=
+            HandleSessionChanged;
+    }
+}
